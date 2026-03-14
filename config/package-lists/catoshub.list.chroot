@@ -1,0 +1,174 @@
+# CatOSHub 2.0 — повний список пакетів
+# Розділено по категоріях
+
+# === LIVE BASE ===
+live-boot
+live-config
+live-config-systemd
+live-tools
+systemd-sysv
+dbus
+dbus-x11
+policykit-1
+
+# === ЯДРО ТА ДРАЙВЕРИ ===
+linux-image-amd64
+linux-headers-amd64
+firmware-linux
+firmware-linux-nonfree
+firmware-amd-graphics
+firmware-iwlwifi
+firmware-realtek
+firmware-atheros
+amd64-microcode
+intel-microcode
+
+# === ДИСПЛЕЙ ===
+xorg
+xserver-xorg-core
+xserver-xorg-video-all
+xserver-xorg-input-all
+xserver-xorg-input-libinput
+x11-xserver-utils
+x11-utils
+x11-apps
+xinit
+xdg-utils
+xdg-user-dirs
+
+# === DESKTOP ENVIRONMENT (Openbox + extras) ===
+openbox
+obconf
+tint2
+nitrogen
+picom
+rofi
+dunst
+lxappearance
+lxrandr
+arandr
+wmctrl
+xdotool
+xclip
+xsel
+
+# === ФАЙЛОВИЙ МЕНЕДЖЕР ===
+thunar
+thunar-archive-plugin
+thunar-media-tags-plugin
+gvfs
+gvfs-backends
+tumbler
+ffmpegthumbnailer
+
+# === ТЕРМІНАЛ ===
+kitty
+
+# === БРАУЗЕР ===
+firefox-esr
+firefox-esr-l10n-uk
+
+# === ТЕКСТОВИЙ РЕДАКТОР ===
+micro
+gedit
+mousepad
+
+# === ФАЙЛОВИЙ АРХІВАТОР ===
+file-roller
+zip
+unzip
+p7zip-full
+tar
+
+# === МУЛЬТИМЕДІА ===
+mpv
+imv
+rhythmbox
+pavucontrol
+
+# === АУДІО ===
+pipewire
+pipewire-pulse
+pipewire-alsa
+wireplumber
+alsa-utils
+
+# === ОФІС / ДОКУМЕНТИ ===
+libreoffice-writer
+libreoffice-calc
+libreoffice-impress
+libreoffice-l10n-uk
+libreoffice-help-uk
+evince
+
+# === ЗОБРАЖЕННЯ ===
+gimp
+eog
+
+# === МЕРЕЖА ===
+network-manager
+network-manager-gnome
+wireless-tools
+wpasupplicant
+curl
+wget
+net-tools
+openssh-client
+
+# === СИСТЕМНІ УТИЛІТИ ===
+htop
+neofetch
+gparted
+gnome-disk-utility
+bash-completion
+man-db
+less
+tree
+ncdu
+lsof
+usbutils
+pciutils
+inxi
+
+# === УКРАЇНСЬКА МОВА ===
+locales
+locales-all
+language-pack-uk
+fonts-urw-base35
+fonts-noto
+fonts-noto-cjk
+fonts-noto-extra
+ibus
+ibus-uk
+
+# === ШРИФТИ ===
+fonts-font-awesome
+fonts-jetbrains-mono
+ttf-bitstream-vera
+
+# === ТЕМИ ===
+papirus-icon-theme
+adwaita-icon-theme
+gnome-themes-extra
+
+# === ІНСТАЛЯТОР ===
+calamares
+calamares-settings-debian
+os-prober
+grub-pc
+grub-efi-amd64
+efibootmgr
+parted
+dosfstools
+e2fsprogs
+ntfs-3g
+
+# === ПІДТРИМКА ФАЙЛОВИХ СИСТЕМ ===
+exfatprogs
+btrfs-progs
+xfsprogs
+
+# === GTK / THEMING ===
+gtk2-engines-murrine
+gtk2-engines-pixbuf
+gnome-settings-daemon
