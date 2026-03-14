@@ -1,0 +1,25 @@
+#!/bin/bash
+# CatOSHub 2.0 — хук: права файлів та фіналізація
+set -e
+
+echo "[CatOSHub 2.0] Встановлення прав..."
+
+# Скрипти — виконувані
+chmod +x /usr/local/bin/catinstall 2>/dev/null || true
+chmod +x /etc/skel/.config/openbox/autostart 2>/dev/null || true
+
+# Ярлик інсталятора на Desktop всіх нових юзерів
+mkdir -p /etc/skel/Desktop
+chmod +x /etc/skel/Desktop/install.desktop 2>/dev/null || true
+chmod +x /etc/skel/Desktop/catfetch.desktop 2>/dev/null || true
+
+# XDG user dirs
+mkdir -p /etc/skel/{Desktop,Downloads,Pictures,Documents,Videos,Music}
+
+# Neofetch distro override для CatOSHub
+mkdir -p /etc/neofetch
+cat > /etc/neofetch/distro << 'EOF'
+CatOSHub
+EOF
+
+echo "[CatOSHub 2.0] Права встановлено ✓"

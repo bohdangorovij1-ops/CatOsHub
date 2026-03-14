@@ -1,0 +1,212 @@
+#!/bin/bash
+# CatOSHub 2.0 — головний chroot хук
+set -e
+
+echo "[CatOSHub 2.0] Налаштування системи..."
+
+# ── Hostname ──────────────────────────────────────────────
+echo "catoshub" > /etc/hostname
+cat > /etc/hosts << 'EOF'
+127.0.0.1   localhost
+127.0.1.1   catoshub
+::1         localhost ip6-localhost ip6-loopback
+ff02::1     ip6-allnodes
+ff02::2     ip6-allrouters
+EOF
+
+# ── Часовий пояс ─────────────────────────────────────────
+ln -sf /usr/share/zoneinfo/Europe/Kyiv /etc/localtime
+echo "Europe/Kyiv" > /etc/timezone
+
+# ── Локаль ───────────────────────────────────────────────
+cat > /etc/locale.gen << 'EOF'
+uk_UA.UTF-8 UTF-8
+en_US.UTF-8 UTF-8
+EOF
+locale-gen
+
+cat > /etc/locale.conf << 'EOF'
+LANG=uk_UA.UTF-8
+LC_ALL=uk_UA.UTF-8
+LANGUAGE=uk_UA:uk:en
+EOF
+
+cat >> /etc/environment << 'EOF'
+LANG=uk_UA.UTF-8
+LC_ALL=uk_UA.UTF-8
+EOF
+
+# ── Клавіатура ───────────────────────────────────────────
+cat > /etc/default/keyboard << 'EOF'
+XKBMODEL="pc105"
+XKBLAYOUT="us,ua"
+XKBVARIANT=","
+XKBOPTIONS="grp:alt_shift_toggle,terminate:ctrl_alt_bksp"
+BACKSPACE="guess"
+EOF
+
+# ── Права live-юзера ─────────────────────────────────────
+for grp in sudo audio video netdev plugdev cdrom floppy input; do
+    usermod -aG "$grp" user 2>/dev/null || true
+done
+
+# ── sudo без пароля для live ─────────────────────────────
+echo "user ALL=(ALL) NOPASSWD: ALL" > /etc/sudoers.d/live-user
+chmod 0440 /etc/sudoers.d/live-user
+
+# ── Каталоги ─────────────────────────────────────────────
+mkdir -p /usr/share/catoshub
+mkdir -p /etc/catoshub
+
+# ── Версія системи ───────────────────────────────────────
+cat > /etc/catoshub/release << 'EOF'
+NAME="CatOSHub"
+VERSION="2.0"
+VERSION_CODENAME="purr"
+BUILD_DATE=__BUILD_DATE__
+PRETTY_NAME="CatOSHub 2.0 (Purr)"
+HOME_URL="https://github.com/catoshub"
+EOF
+sed -i "s/__BUILD_DATE__/$(date +%Y-%m-%d)/" /etc/catoshub/release
+
+# ── os-release ───────────────────────────────────────────
+cat > /etc/os-release << 'EOF'
+PRETTY_NAME="CatOSHub 2.0 (Purr)"
+NAME="CatOSHub"
+VERSION_ID="2.0"
+VERSION="2.0 (Purr)"
+VERSION_CODENAME=purr
+ID=catoshub
+ID_LIKE=debian
+HOME_URL="https://github.com/catoshub"
+SUPPORT_URL="https://github.com/catoshub/issues"
+BUG_REPORT_URL="https://github.com/catoshub/issues"
+EOF
+
+# ── lsb_release ──────────────────────────────────────────
+cat > /etc/lsb-release << 'EOF'
+DISTRIB_ID=CatOSHub
+DISTRIB_RELEASE=2.0
+DISTRIB_CODENAME=purr
+DISTRIB_DESCRIPTION="CatOSHub 2.0 (Purr)"
+EOF
+
+# ── issue ────────────────────────────────────────────────
+cat > /etc/issue << 'EOF'
+
+  /\_/\   CatOSHub 2.0 (Purr)
+ ( ^.^ )  Базується на Debian Bookworm
+  > ~ <   Live-сесія | Юзер: cat | sudo без пароля
+
+EOF
+
+# ── Welcome ASCII ─────────────────────────────────────────
+cat > /usr/share/catoshub/welcome.txt << 'WELCOME'
+
+  /\_/\    ╔══════════════════════════════════╗
+ ( ^.^ )   ║     CatOSHub 2.0  "Purr"        ║
+  > ~ <    ║   Ласкаво просимо!               ║
+           ╚══════════════════════════════════╝
+
+  Це Live-сесія. Дані НЕ зберігаються на диск автоматично.
+  Щоб встановити систему — запусти інсталятор або введи:
+    sudo calamares
+
+  ┌─ Клавіші ───────────────────────────────────────┐
+  │  Super + Space      Лаунчер (Rofi)              │
+  │  Super + Enter      Термінал (Kitty)             │
+  │  Super + F          Файловий менеджер (Thunar)   │
+  │  Super + B          Браузер (Firefox)            │
+  │  Super + ←/→        Snap вікна ліво/право        │
+  │  Super + ↑          Розгорнути вікно             │
+  │  Alt + Shift        Перемикання мови (UA/EN)     │
+  │  Print Screen       Скріншот                     │
+  │  Right Click        Меню робочого столу          │
+  └─────────────────────────────────────────────────┘
+
+  Команди:
+    catfetch             Інфо про систему
+    catinstall           Запустити інсталятор
+    catnews              Що нового у 2.0
+
+  Натисніть будь-яку клавішу...
+
+WELCOME
+
+# ── catnews (changelog) ──────────────────────────────────
+cat > /usr/share/catoshub/catnews.txt << 'NEWS'
+
+  CatOSHub 2.0 "Purr" — Що нового?
+  ══════════════════════════════════
+
+  🆕 Новий інтерфейс
+     • Нова темно-пурпурова тема "Purr"
+     • Оновлений Openbox з заокругленими кутами
+     • Новий Picom з blur ефектами
+     • Оновлений Rofi лаунчер
+
+  🌍 Українська мова
+     • Повна підтримка uk_UA.UTF-8
+     • Перемикання EN/UA: Alt+Shift
+     • Firefox, LibreOffice — українською
+     • Шрифти Noto з підтримкою кирилиці
+
+  💽 Інсталятор
+     • Calamares — графічний інсталятор
+     • Підтримка BIOS та UEFI
+     • Підтримка NTFS, ext4, btrfs, xfs
+     • Auto-partition та manual режими
+
+  📦 Більше програм
+     • LibreOffice (Writer, Calc, Impress)
+     • GIMP — редактор зображень
+     • Rhythmbox — музичний плеєр
+     • Evince — перегляд PDF
+     • GParted, GNOME Disks
+
+  🔧 Системні покращення
+     • Kernel: linux-image-amd64 (Bookworm)
+     • Pipewire замість PulseAudio
+     • Автоматичне завантаження firmware
+     • Підтримка WiFi (Intel, Realtek, Atheros)
+
+NEWS
+
+# ── Ярлики на робочому столі ─────────────────────────────
+mkdir -p /etc/skel/Desktop
+
+cat > /etc/skel/Desktop/install.desktop << 'EOF'
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Встановити CatOSHub 2.0
+Name[uk]=Встановити CatOSHub 2.0
+Comment=Встановити систему на жорсткий диск
+Exec=sudo calamares
+Icon=system-software-install
+Terminal=false
+Categories=System;
+EOF
+
+cat > /etc/skel/Desktop/catfetch.desktop << 'EOF'
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=CatFetch
+Comment=Інформація про систему
+Exec=kitty --title CatFetch -e neofetch
+Icon=utilities-system-monitor
+Terminal=false
+Categories=System;
+EOF
+
+# ── Увімкнути сервіси ─────────────────────────────────────
+systemctl enable NetworkManager    2>/dev/null || true
+systemctl enable dbus              2>/dev/null || true
+systemctl enable bluetooth         2>/dev/null || true
+
+# ── Прибрати непотрібне з автозапуску ────────────────────
+systemctl disable apt-daily.timer        2>/dev/null || true
+systemctl disable apt-daily-upgrade.timer 2>/dev/null || true
+
+echo "[CatOSHub 2.0] Хук завершено успішно ✓"

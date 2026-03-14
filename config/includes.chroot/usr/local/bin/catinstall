@@ -1,0 +1,22 @@
+#!/bin/bash
+# CatOSHub 2.0 — catinstall: запуск інсталятора
+
+PINK='\033[1;35m'
+CYAN='\033[0;36m'
+WHITE='\033[1;37m'
+RESET='\033[0m'
+
+echo -e "${PINK}"
+echo "  /\_/\   CatOSHub 2.0 — Інсталятор"
+echo -e " ( ^.^ ) ${CYAN}Запускаю Calamares...${RESET}"
+echo -e "${PINK}  > ~ <${RESET}"
+echo ""
+
+# Перевірка чи це live
+if ! grep -q "boot=live" /proc/cmdline 2>/dev/null; then
+    echo -e "${CYAN}[УВАГА]${RESET} Схоже, система вже встановлена."
+    read -p "Продовжити? [y/N] " ans
+    [[ "$ans" =~ ^[Yy]$ ]] || exit 0
+fi
+
+exec sudo calamares
